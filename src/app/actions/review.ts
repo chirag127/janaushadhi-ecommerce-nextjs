@@ -14,7 +14,7 @@ export async function submitReview(_prev: unknown, formData: FormData) {
     rating: formData.get("rating"),
     comment: formData.get("comment") || undefined,
   });
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const { error } = await dbUpsertReview({
     product_id: parsed.data.product_id,

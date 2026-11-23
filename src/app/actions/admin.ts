@@ -46,7 +46,7 @@ export async function upsertProduct(_prev: unknown, formData: FormData) {
     is_featured: formData.get("is_featured") === "on",
     is_active: formData.get("is_active") === "on",
   });
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const id = formData.get("id") as string | null;
   const { error } = await dbUpsertProduct({
@@ -98,7 +98,7 @@ export async function upsertCategory(_prev: unknown, formData: FormData) {
     name: formData.get("name"),
     description: formData.get("description") || undefined,
   });
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const id = formData.get("id") as string | null;
   const { error } = await dbUpsertCategory({
@@ -149,7 +149,7 @@ export async function upsertCoupon(_prev: unknown, formData: FormData) {
     expires_at: formData.get("expires_at") || undefined,
     is_active: formData.get("is_active") === "on",
   });
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const id = formData.get("id") as string | null;
   const { error } = await dbUpsertCoupon({
