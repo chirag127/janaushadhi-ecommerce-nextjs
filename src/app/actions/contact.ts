@@ -15,7 +15,7 @@ export async function submitContact(
     message: formData.get("message"),
   });
   if (!parsed.success) {
-    return { error: parsed.error.errors[0].message };
+    return { error: parsed.error.issues[0].message };
   }
 
   const { error } = await dbCreateContactMessage(parsed.data);

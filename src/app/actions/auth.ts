@@ -25,7 +25,7 @@ export async function signIn(
     password: formData.get("password"),
   });
   if (!parsed.success) {
-    return { error: parsed.error.errors[0].message };
+    return { error: parsed.error.issues[0].message };
   }
   const redirectTo = (formData.get("redirect") as string) || "/account";
 
@@ -53,7 +53,7 @@ export async function signUp(
     password: formData.get("password"),
   });
   if (!parsed.success) {
-    return { error: parsed.error.errors[0].message };
+    return { error: parsed.error.issues[0].message };
   }
 
   const { error } = await neonAuth.signUp.email({
@@ -96,7 +96,7 @@ export async function forgotPassword(
   formData: FormData
 ): Promise<ActionState> {
   const parsed = forgotPasswordSchema.safeParse({ email: formData.get("email") });
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const redirectTo =
     (typeof process !== "undefined" && process.env.NEXT_PUBLIC_SITE_URL
@@ -120,7 +120,7 @@ export async function resetPassword(
 ): Promise<ActionState> {
   const token = formData.get("token") as string | null;
   const parsed = resetPasswordSchema.safeParse({ password: formData.get("password") });
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
   if (!token) return { error: "Reset token missing." };
 
   const { error } = await neonAuth.resetPassword({ newPassword: parsed.data.password, token });

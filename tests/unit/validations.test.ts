@@ -108,7 +108,7 @@ describe("addressSchema", () => {
 
 // ---- reviewSchema ----
 describe("reviewSchema", () => {
-  const valid = { product_id: "00000000-0000-0000-0000-000000000001", rating: 4 };
+  const valid = { product_id: "550e8400-e29b-41d4-a716-446655440000", rating: 4 };
 
   it("accepts valid review", () => {
     expect(reviewSchema.safeParse(valid).success).toBe(true);

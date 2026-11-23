@@ -23,7 +23,7 @@ export async function saveAddress(_prev: unknown, formData: FormData) {
     pincode: formData.get("pincode"),
     is_default: formData.get("is_default") === "on",
   });
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const id = formData.get("id") as string | null;
 
